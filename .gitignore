@@ -1,0 +1,4 @@
+runs/
+*.gds
+*.gds.gz
+flow/macros/gds/
