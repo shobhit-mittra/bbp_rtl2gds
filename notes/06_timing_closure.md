@@ -8,7 +8,9 @@ Pre PnR STA (ideal clock) at 20 ns: tt -0.89 ns, ss -15.91 ns. Mid PnR the worst
 
 With fanout fixed, the worst ss path was one register bank in `Huffman_Sort` (`character_pool`): ~60-72 stages of alternating `a22oi` / `o22ai`, a ripple comparator chain. Cell delay ~25.8 ns, net delay ~0.15 ns. No wire to buffer, nothing for the resizer to do. Worst ss path in the final run:
 
-![worst ss path, v1.1](logs/06_worst_path_ss.png)
+![worst ss path, start](logs/06_worst_path_ss_head.png)
+
+![worst ss path, end](logs/06_worst_path_ss_tail.png)
 
 ## Runs
 
@@ -25,7 +27,7 @@ Run 2: the flow closes to the constraint, it doesn't maximise speed. Given 8 mor
 
 ![sta summary, v1.1](logs/06_sta_summary.png)
 
-The cost of closing this way is ~20k repair buffers on 34k logic cells:
+The cost of closing this way is ~11.6k repair buffers on 34k logic cells:
 
 ![repair_design, v1.1](logs/06_repair_buffers.png)
 
