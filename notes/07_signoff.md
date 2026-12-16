@@ -28,6 +28,9 @@ The via3 ones were the corner vias from [04](04_pdn.md): pdngen's via3 landed on
 
 ![via3 marker, v1.0](logs/07_klayout_via3_marker.png)
 
+These via3 errors lie at the edge inside the sram macro where it's internal power rings meet. A zoomed out view is provided as under : 
+![via3 marker, v1.0](logs/07_klayout_via3_marker_location_inside_macro_zoomed_out.png)
+
 The router finished with 0 DRC in both runs because it only knows the tech LEF rules. pdngen vias and macro internals are not its business, KLayout runs the full deck on the merged GDS.
 
 ## Magic: 1,571, none inside the SRAM
