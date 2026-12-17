@@ -10,7 +10,7 @@ This repository is my RTL to GDS implementation of a small baseband processor (B
 
 Characters come in over UART (9600 baud), get Huffman compressed, convolutionally encoded (rate 1/2, K=3), mapped to 16-QAM I/Q values and stored in a 4 KB SRAM macro before being sent back out over UART.
 
-The RTL is from the lab. The assignment solutions are my own, but the lab still uses the same assignments, so on the lab's request the RTL is not published here, neither templates nor solutions. What I changed in it for ASIC (SRAM swap, a generic FIFO in place of the Xilinx IP, the baud divider, reset and UART input synchronisers) is described in [notes](notes).
+The RTL is from the lab. The assignment solutions are my own, but the lab still uses the same assignments each semester, so on my lab supervisor's request the RTL is not published here, neither templates nor solutions. What I changed in it for ASIC (SRAM swap, a generic FIFO in place of the Xilinx IP, the baud divider, reset and UART input synchronisers) is described in [notes](notes).
 
 ## Results (v1.1)
 
@@ -35,11 +35,11 @@ Images and reports are in [results](results). The final GDS of each version is a
 ## Repository structure
 
 - [flow](flow) : LibreLane config, SDCs, PDN config and SRAM views, i.e. everything the flow reads
-- [scripts](scripts) : TCL script I wrote to report the SRAM pin geometry from its LEF
+- [scripts](scripts) : Scripts that served as utilities to improve efficiency and improve design decision making 
 - [results](results) : final reports and layout images
 - [notes](notes) : stage by stage notes, the problems I hit and what I learned from them
 
-## What I did
+## Brief overview of key activities
 
 - Replaced a 3972 x 8 bit register array (~32k flops on ASIC, a BRAM on the FPGA) with the sky130 OpenRAM 4 KB SRAM macro.
 - Placed the SRAM from its pin census, and wrote the PDN config that connects it to the core grid.
