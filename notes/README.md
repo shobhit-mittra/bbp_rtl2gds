@@ -21,9 +21,3 @@ Stage by stage notes on the implementation: what I ran into at each stage, what 
 | Sep 2026 | rewrote the SDCs, CTS through signoff, 5 full runs, closed at 30 ns (v1.0) |
 | Dec 2026 | located every DRC marker, removed my own PDN rule that caused 6 of them (v1.1) |
 
-<!--
-WRITE (your words, 4-6 lines): "if I did it again"
-- what would you check at step 12 (pre-PnR STA) that you only checked months later?
-- what would the day-one SDC have contained?
-- one thing about reading logs/reports you do differently now
--->
