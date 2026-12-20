@@ -30,14 +30,3 @@ Run 2: the flow closes to the constraint, it doesn't maximise speed. Given 8 mor
 The cost of closing this way is ~11.6k repair buffers on 34k logic cells:
 
 ![repair_design, v1.1](logs/06_repair_buffers.png)
-
-<!--
-WRITE:
-- pre CTS artifact vs real: how you split 17.7 ns into 2.72 + 19.1, and the 4 months you believed it was all artifact
-- fanout vs depth: how you tell them apart in a path report (delay per stage, net vs cell delay)
-- why 20 ns is out of reach without RTL: 72 stages in ~13.5 ns = 0.188 ns/stage, best ever seen 0.382 at ss
-- run 2 in your words: why the tool "spends" slack
-- the ECO options you looked at and why none applied (single Vt, useful skew would need ~9 ns)
-- the v1.1 worst path screenshot: is it still the sorter chain? count the stages
-- next: pipelining the sorter compare chain, and what it would cost (latency, flops)
--->
