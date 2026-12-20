@@ -48,13 +48,4 @@ The XOR is a separate thing. Magic drops layers it does not know when it reads t
 
 ![magic unknown layers](logs/07_magic_unknown_layers.png)
 
-<!--
-WRITE:
-- why the router can finish with 0 DRC and KLayout still finds errors
-- why there is no signoff_fix_drc here: find the marker, find which step drew the shape, change that input, rerun
-- the story of the Magic errors: what you assumed for months (SRAM), what binning by location showed
-- nwell.4: what the rule means, why a DEF/LEF view can't see the taps
-- the 3 open KLayout errors once you've looked at them
-- the antenna net that showed up in v1.1, and why a small routing change can do that
-- the 14 slew violations at every corner
--->
+
