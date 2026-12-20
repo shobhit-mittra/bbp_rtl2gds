@@ -19,11 +19,3 @@ Those corner vias turned out to be 6 of the 9 KLayout DRC errors ([07](07_signof
 ![pdngen and psm, v1.1](logs/04_pdn_psm.png)
 
 Worst IR drop at tt is 0.26 mV (0.01%).
-
-<!--
-WRITE:
-- logical connection vs physical via: why the database "looked right" in fix 2
-- why the macro looks like solid met3/met4 in the GUI (LEF obstructions), and why that plus the halo cuts the core stripes
-- the met3/met4 story in your words: what you assumed, how the zoom showed otherwise, what you'd check first next time
-- what PSM-0040 proves and what it doesn't (connectivity vs LVS vs IR)
--->
