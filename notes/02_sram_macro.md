@@ -1,5 +1,6 @@
 # 02 : sram macro
 
+
 `store_QAM_results` became `sky130_sram_4kbyte_1rw1r_32x1024_8` from the OpenRAM sky130 macros: 1024 words x 32 bit, one read/write port and one read port. After the swap the whole design has 6,826 flops.
 
 Each tool needs its own view of the macro:
@@ -20,11 +21,3 @@ Problems with the macro views:
 - the LEF has no antenna info for its pins (61 inputs, 64 outputs)
 
 ![sram lef warnings](logs/02_sram_lef_antenna.png)
-
-<!--
-WRITE:
-- why 32x1024 and not 4096x8 (the first plan)
-- the read latency: draw the old vs new read timing in 2-3 lines
-- how you caught the DATABASE MICRONS bug (what looked wrong)
-- what TT-only timing means for the ss/ff results, and what you'd do about it (OpenRAM characterisation?)
--->
