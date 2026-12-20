@@ -16,11 +16,3 @@ It got slightly worse. The congestion map showed the hotspot in the upper middle
 Final placement is [10, 10] S. `PL_TARGET_DENSITY_PCT` went from 35 to 28, close to what global placement itself suggested (0.2782).
 
 ![global placement, final run](logs/03_gpl_congestion.png)
-
-<!--
-WRITE:
-- the via stack argument: why 74 met4 pins need vertical room to get down to met1
-- why the channel idea was reasonable and still wrong, and what the map told you that the formula didn't
-- why S orientation: which edges face where after the 180 degree flip
-- add the congestion map screenshot if you still have it: ../results/images/congestion_map.png
--->
