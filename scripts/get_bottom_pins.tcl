@@ -1,11 +1,11 @@
 #!/usr/bin/env tclsh
 # =============================================================================
-# sram_bottom_pins.tcl
+# get_bottom_pins.tcl
 # Parses a sky130 SRAM LEF file and reports all pins located on the bottom
 # edge of the macro (y1 < 1.0 um), with per-pin attributes and summary stats.
 #
 # Usage:
-#   tclsh sram_bottom_pins.tcl <path_to_lef> [y_threshold]
+#   tclsh get_bottom_pins.tcl <path_to_lef> [y_threshold]
 #
 # Arguments:
 #   path_to_lef  : path to the SRAM .lef file
