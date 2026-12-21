@@ -46,13 +46,13 @@ send_now_tx <= 1'b1;
 ```
 With SRAM this task was split into two states:
 
-`TRAN_READ_ISSUE`: put send_data_counter_result on the SRAM address bus, do nothing else
-`TRAN_READ_LATCH`: dout is now valid, latch it into data_byte_in, assert send_now_tx signal
+- `TRAN_READ_ISSUE`: put send_data_counter_result on the SRAM address bus, do nothing else
+- `TRAN_READ_LATCH`: dout is now valid, latch it into data_byte_in, assert send_now_tx signal
 
-### B.3) Why bother going for SRAM 
-During this swap I could feel that this is rather cumbersome in terms of finding the correct views for the SRAM from GitHub and doing these RTL changes to accomodate for the SRAM read latency while making sure the rest of the FSM behaves logically the same. I wondered if there are better reasons for utilising a SRAM macro beyond the benefit of scalability and realised that why SRAM is so much better for physical implementation. Since, every flip-flop needs its own clock wire, thus we can think of each flop as a clock sink. CTS (Clock Tree Synthesis) must guarantee the clock arrives at every one of those 32,000 sinks within picoseconds of each other, that's the target of CTS - minimising clock skew. The tool builds a balanced clock tree of buffers to achieve this, which itself consumes significant routing resources and power. Now, an SRAM macro handles its own internal clock distribution, which means from the outside it looks like a singular clock pin (one clock sink vs 32k sinks). This means the CTS problem shrinks dramatically.
+#### B.3) Why bother going for SRAM 
+During this swap I could feel that this is rather cumbersome in terms of finding the correct views for the SRAM from GitHub and doing these RTL changes to accomodate for the SRAM read latency while making sure the rest of the FSM behaves logically the same. I wondered if there are better reasons for utilising a SRAM macro beyond the benefit of scalability and realised why SRAM is so much better for physical implementation. Since, every flip-flop needs its own clock wire, we can think of each flop as a clock sink. CTS (Clock Tree Synthesis) must guarantee the clock arrives at every one of those 32,000 sinks within picoseconds of each other, that's the target of CTS - minimising clock skew. The tool builds a balanced clock tree of buffers to achieve this, which itself consumes significant routing resources and power. An SRAM macro handles its own internal clock distribution, which means from the outside it looks like a singular clock pin (one clock sink vs 32k sinks). This means the CTS problem shrinks dramatically.
 
-Hence, in conclusion, RTL side: four 8 bit I/Q values are packed into one 32 bit word, and the top FSM got two states (`TRAN_READ_ISSUE`, `TRAN_READ_LATCH`) because the SRAM read takes a clock cycle where the register array read was combinational.
+In conclusion, RTL side: four 8 bit I/Q values are packed into one 32 bit word, and the top FSM got two states (`TRAN_READ_ISSUE`, `TRAN_READ_LATCH`) because the SRAM read takes a clock cycle where the register array read was combinational.
 
 ### C) Problems with the macro views:
 - the LEF said `DATABASE MICRONS 2000`, sky130 expects 1000, which silently scales placement by 2x
@@ -61,3 +61,5 @@ Hence, in conclusion, RTL side: four 8 bit I/Q values are packed into one 32 bit
 - the LEF has no antenna info for its pins (61 inputs, 64 outputs)
 
 ![sram lef warnings](logs/02_sram_lef_antenna.png)
+
+These issues related to missing library corners, mismatch of DBU (database unit) in .LEF and missing antenna info can all be resolved by doing my own characterisation and utilising `OpenRAM` to create the SRAM macro instead of scraping and importing problamatic sram files from GitHub. This is a learning for future projects.
