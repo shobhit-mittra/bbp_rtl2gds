@@ -1,5 +1,9 @@
 # 04 : pdn
 
+## Brief Context
+Powerplanning, often collectively grouped with floorplanning and considered as 'Design Planning', follows after floorplanning and is crucial for a robust and uniform power delivery to our design. In this design, I decided to go without the power ring since I view this design as a "macro IP" which has it's power straps at the top metal layer (met4 and met5) which can be tapped on a chip top-level where that chip-top has it's own power delivery network (PDN) ring. I believe that the decision to create a ring or not comes down to the application of the design in conjunction to the macros being used within the design and further power constraints and power intent.
+
+## Runs and Challenges 
 The first PDN run failed with `PDN-0231: sram_inst not connected to any power/ground nets`. Three fixes in [pdn_cfg.tcl](../flow/pdn_cfg.tcl) made it go away:
 
 1. net names: the macro pins are `vccd1` / `vssd1`, the core nets are `VPWR` / `VGND`
